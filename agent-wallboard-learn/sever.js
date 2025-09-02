@@ -10,19 +10,19 @@ app.use(cors());
 let agents = [
    {
     code: "A001",        // รหัส Agent
-    name: "Thanit",      // ชื่อ Agent
+    name: "y",      // ชื่อ Agent
     status: "Available", // สถานะเริ่มต้น
     loginTime: new Date()
    },
    {
     code: "A002",        // รหัส Agent
-    name: "Alex",
+    name: "z",
     status: "Wrap up",   // ต้องให้ตรงกับ validStatuses
     loginTime: new Date()
    },
    {
     code: "A003",        // รหัส Agent
-    name: "Jeny",
+    name: "x",
     status: "Active",
     loginTime: new Date()
    },
