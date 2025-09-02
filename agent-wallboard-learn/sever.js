@@ -87,27 +87,27 @@ app.patch('/api/agents/:code/status', (req, res) => {
         data: agent
     });
 });
+
 app.post('/api/agents/:code/login', (req, res) => {
     const agentCode = req.params.code;
     const { name } = req.body;
     
-    // ให้นักศึกษาเขียนเอง:
     // 1. หา agent หรือสร้างใหม่
-    const agent = agents.find(a => a.code === agentCode);
+    let agent = agents.find(a => a.code === agentCode);
     console.log('found agent:', agent);
-        // ถ้าไม่เจอ → สร้างใหม่
+
+    // ถ้าไม่เจอ → สร้างใหม่
     if (!agent) {
         agent = { code: agentCode };
         agents.push(agent);
     }
+
     // 2. เซ็ต status เป็น "Available"  
     agent.name = name;                     // เก็บชื่อ agent
     agent.status = "Available";            // เปลี่ยนสถานะเป็น Available
     agent.loginTime = new Date();          // เก็บเวลา login
 
-    // 3. บันทึก loginTime
-    agent.loginTime = new Date();  
-    // 4. ส่ง response
+    // 3. ส่ง response
     res.json(agent);
 });
 
@@ -133,15 +133,14 @@ app.post('/api/agents/:code/logout', (req, res) => {
 
 app.get('/api/dashboard/stats', (req, res) => {
     // ขั้นที่ 1: นับจำนวนรวม
-    const totalAgents = agents.length; // เติม
+    const totalAgents = agents.length; 
     
-    // ขั้นที่ 2: นับ Available agents
-    const available = agents.filter(a => a.status === "Available").length; // เติม
+    // ขั้นที่ 2: นับตามสถานะ
+    const available = agents.filter(a => a.status === "Available").length;
     const active = agents.filter(a => a.status === "Active").length;
-    const wrapUp = agents.filter(a => a.status === "WrapUp").length;
-    const notReady = agents.filter(a => a.status === "NotReady").length;
+    const wrapUp = agents.filter(a => a.status === "Wrap up").length;  
+    const notReady = agents.filter(a => a.status === "Not Ready").length; 
     const offline = agents.filter(a => a.status === "Offline").length;
-    // ให้นักศึกษาเขียน active, wrapUp, notReady, offline เอง
     
     // ขั้นที่ 3: คำนวณเปอร์เซ็นต์  
     const availablePercent = totalAgents > 0 ? 
@@ -154,12 +153,12 @@ app.get('/api/dashboard/stats', (req, res) => {
         Math.round((notReady / totalAgents) * 100) : 0;
     const offlinePercent = totalAgents > 0 ? 
         Math.round((offline / totalAgents) * 100) : 0;
-    // ให้นักศึกษาทำส่วนอื่นเอง... 
-        res.json({
+    
+    res.json({
         totalAgents,
         available, active, wrapUp, notReady, offline,
         availablePercent, activePercent, wrapUpPercent, notReadyPercent, offlinePercent
-        });
+    });
 });
 
 // =============================
